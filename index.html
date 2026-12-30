@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" class="polish" data-portrait="art">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hongcheng Song · Computer Graphics</title>
+<meta name="description" content="Hongcheng Song, PhD student in Computer Science at UBC. Physics-based animation, numerical solvers and frictional contact.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23008387'/%3E%3Cpath d='M2 10 Q12 21 31 20' stroke='%23c8ff35' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<script>
+const options=new URLSearchParams(location.search);
+if(options.get("tone")==="original")document.documentElement.dataset.tone="original";
+const portrait=options.get("portrait");
+if(portrait==="ball")document.documentElement.dataset.portrait="ball";
+if(["plain","light","mesh","facets"].includes(portrait))delete document.documentElement.dataset.portrait;
+const face=options.get("face");
+if(face==="soft"||face==="planes")document.documentElement.dataset.face=face;
+const grid=options.get("grid");
+if(["early","16","blend","mint","art","art-soft"].includes(grid))document.documentElement.dataset.grid=grid;
+</script>
+<link rel="preload" href="fonts/Inter_400Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<main id="top">
+<header>
+<div class="photo">
+<img src="hongcheng-sunny-fine.webp" alt="Low-poly portrait of Hongcheng Song in a knit hat and scarf" width="1254" height="1254" fetchpriority="high">
+</div>
+<h1>Hongcheng Song <span lang="zh-Hans">宋洪丞</span></h1>
+<div class="intro">
+<p>I am a PhD student in Computer Science at the <a href="https://www.cs.ubc.ca/">University of British Columbia</a>, <span class="keep">advised by</span> <a href="https://www.cs.ubc.ca/~pai/">Dinesh K. Pai</a> and <a href="https://www.cs.ubc.ca/~ascher/">Uri M. Ascher</a>.</p>
+<p>My research in computer graphics explores the interplay between <b>physical modeling</b> and <b>numerical computation</b>. My current work focuses on <b>frictional contact</b>, where the choice of physical model affects both the realism of the resulting motion and the computational challenges of simulating it.</p>
+<p>In robotics and <span class="keep">embodied AI</span>, I am interested in how simulation can inform learning and how learning can improve simulation. I am drawn to contact problems across scales, from manipulation with robotic arms and dexterous hands to granular flow in mining.</p>
+<nav aria-label="Contact and links">
+  <span class="emails">Email (<a href="mailto:songhc@cs.ubc.ca" aria-label="UBC email: songhc@cs.ubc.ca" title="songhc@cs.ubc.ca">UBC</a> <span aria-hidden="true">/</span> <a href="mailto:matthcsong@gmail.com" aria-label="Gmail: matthcsong@gmail.com" title="matthcsong@gmail.com">Gmail</a>)</span>
+  <a href="Hongcheng-Song-CV.pdf?v=20261229" download="Hongcheng_Song_CV.pdf" aria-label="Download Hongcheng Song’s CV">CV</a>
+  <a href="https://github.com/matthcsong">GitHub</a>
+  <a href="https://www.linkedin.com/in/hongchengsong/">LinkedIn</a>
+  <a href="#research">Research</a>
+</nav>
+</div>
+</header>
+<section class="motion" aria-label="Interactive bouncing ball">
+<canvas aria-hidden="true"></canvas>
+<button id="ball" aria-label="Throw ball. Press Space to throw, arrow keys to move, R to reset."></button>
+<span id="hint">Tap or drag</span>
+<span id="discovery" role="status" hidden>You found the backspin Easter egg!</span>
+<button id="reset" hidden aria-label="Reset ball" title="Reset ball (R)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v6h6M4.5 10a8 8 0 1 1 .9 6"/></svg>Reset</button>
+</section>
+<section id="research">
+<h2>Research</h2>
+<article>
+<a class="art" href="https://www.cs.ubc.ca/research/fbf-friction/" aria-label="Open the friction project"><svg id="arch" role="img" aria-label="Masonry arch and points of contact" viewBox="0 0 320 144"></svg></a>
+<div><h3>A Splitting Architecture for Exact Reduced Coulomb Friction</h3>
+<p class="authors"><strong>Hongcheng Song</strong>, Ye&nbsp;Fan, Uri&nbsp;M.&nbsp;Ascher, Dinesh&nbsp;K.&nbsp;Pai</p>
+<p class="venue">SCA 2026 · <a href="https://doi.org/10.1111/cgf.70576">Computer Graphics Forum</a></p>
+<p class="description">We adapt forward–backward–forward (FBF) splitting to simulate how objects stick and slide without smoothing or relaxing Coulomb’s law of friction.</p>
+<div class="links resources"><a href="https://www.cs.ubc.ca/research/fbf-friction/paper.pdf">Paper</a><a href="https://www.youtube.com/watch?v=5THad4PAGmI">Video</a><a href="https://www.cs.ubc.ca/research/fbf-friction/">Project</a><a href="https://github.com/matthcsong/fbf-sca-2026">Code</a><button type="button" aria-expanded="false" aria-controls="citation">BibTeX</button></div>
+</div>
+      <div class="citation" id="citation" hidden>
+        <button class="copy" type="button">Copy BibTeX</button>
+        <span role="status"></span>
+        <pre>@article{SongFAP2026Splitting,
+  title = {A Splitting Architecture for Exact Reduced {Coulomb} Friction},
+  author = {Song, Hongcheng and Fan, Ye and Ascher, Uri M. and Pai, Dinesh K.},
+  journal = {Computer Graphics Forum},
+  volume = {45},
+  number = {8},
+  year = {2026},
+  doi = {10.1111/cgf.70576}
+}</pre>
+      </div>
+</article>
+<article>
+<a class="art" href="https://arxiv.org/abs/2408.04066" aria-label="Read the automatic skinning preprint on arXiv"><svg id="skinning" role="img" aria-label="A pillow-shaped flour sack stands upright, then lifts one corner. The rig is visible inside the translucent sack, with the moving leg highlighted in both poses." viewBox="0 0 320 144"></svg></a>
+<div><h3>Automatic Skinning using the Mixed Finite Element Method</h3>
+<p class="authors"><strong>Hongcheng Song</strong>, Dimitry&nbsp;Kachkovski, Shaimaa&nbsp;Monem, Abraham&nbsp;Kassahun&nbsp;Negash, David&nbsp;I.&nbsp;W.&nbsp;Levin</p>
+<p class="venue">Preprint · <a href="https://arxiv.org/abs/2408.04066">arXiv:2408.04066</a> · 2024</p>
+<p class="description">We use bone rotations in a mixed finite element model to simulate how characters bend and stretch without the need for skinning weights.</p>
+<div class="links resources"><a href="https://arxiv.org/pdf/2408.04066">Paper</a><a href="https://arxiv.org/html/2408.04066v2">HTML</a><button type="button" aria-expanded="false" aria-controls="skinning-citation">BibTeX</button></div>
+</div>
+<div class="citation" id="skinning-citation" hidden>
+  <button class="copy" type="button">Copy BibTeX</button>
+  <span role="status"></span>
+  <pre>@misc{Song2024AutomaticSkinning,
+  title = {Automatic Skinning using the Mixed Finite Element Method},
+  author = {Song, Hongcheng and Kachkovski, Dimitry and Monem, Shaimaa and Negash, Abraham Kassahun and Levin, David I. W.},
+  year = {2024},
+  eprint = {2408.04066},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.GR},
+  url = {https://arxiv.org/abs/2408.04066}
+}</pre>
+</div>
+</article>
+</section>
+  <section id="teaching">
+    <h2>Teaching</h2>
+    <dl>
+      <div><dt><a href="https://vancouver.calendar.ubc.ca/course-descriptions/courses/cpscv-426-computer-animation">CPSC 426 · Computer Animation</a></dt><dd>Teaching Assistant, UBC</dd><dd class="date">Spring 2026, <span>Spring 2027 (upcoming)</span></dd></div>
+      <div><dt><a href="https://vancouver.calendar.ubc.ca/course-descriptions/courses/cpscv-314-computer-graphics">CPSC 314 · Computer Graphics</a></dt><dd>Teaching Assistant, UBC</dd><dd class="date">Spring &amp; Fall 2025</dd></div>
+    </dl>
+  </section>
+
+<footer><span>Updated <time datetime="2026-12">December 2026</time></span><a href="#top">Back to top ↑</a></footer>
+</main>
+<script src="citation.js"></script>
+<script src="illustrations.js"></script><script src="motion.js"></script>
+<script src="portrait.js"></script>
+</body></html>

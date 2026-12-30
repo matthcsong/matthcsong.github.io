@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" width="1254" height="1254">
+  <defs>
+    <filter id="soft"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <!-- Feather the skin surface into the original silhouette, brows, eyes and smile. -->
+  <path fill="white" fill-rule="evenodd" filter="url(#soft)" d="
+    M 608 363 C 479 362 402 416 344 524 Q 306 586 313 700
+    Q 317 798 371 881 L 431 900 Q 542 995 659 1006
+    L 753 1002 851 967 880 901 Q 959 790 923 610
+    Q 889 512 815 437 Q 750 367 608 363 Z
+    M 383 470 Q 446 396 557 446 L 576 482 Q 481 458 385 492 Z
+    M 693 485 Q 700 422 789 433 L 840 461 833 480 Q 768 456 693 485 Z
+    M 372 560 Q 476 466 564 543 L 578 576 Q 460 602 372 560 Z
+    M 695 568 Q 764 461 868 553 Q 783 584 695 568 Z
+    M 476 807 Q 496 754 629 765 Q 785 745 800 792
+    Q 741 912 612 900 Q 534 885 476 807 Z"/>
+</svg>
